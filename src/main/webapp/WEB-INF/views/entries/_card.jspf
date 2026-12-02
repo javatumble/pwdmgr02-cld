@@ -1,0 +1,45 @@
+<%-- One entry card. The page that includes this file sets the variable "e". --%>
+<article class="entry">
+  <div class="entry-top">
+    <div>
+      <h3 class="entry-title"><a class="entry-url" href="${ctx}/entries/${e.id}"><c:out value="${e.title}" /></a>
+        <span class="entry-cat"><c:out value="${empty e.categoryName ? 'Uncategorized' : e.categoryName}" /></span></h3>
+      <%-- Only http(s) links become clickable, so a saved "javascript:" address can never run --%>
+      <c:if test="${not empty e.url}">
+        <c:choose>
+          <c:when test="${fn:startsWith(fn:toLowerCase(e.url), 'http://') || fn:startsWith(fn:toLowerCase(e.url), 'https://')}">
+            <a class="entry-url" href="<c:out value='${e.url}' />" target="_blank" rel="noopener noreferrer"><c:out value="${e.url}" /></a>
+          </c:when>
+          <c:otherwise><span class="entry-url"><c:out value="${e.url}" /></span></c:otherwise>
+        </c:choose>
+      </c:if>
+    </div>
+    <div class="entry-actions">
+      <a class="btn btn-ghost btn-sm" href="${ctx}/entries/${e.id}/edit">Edit</a>
+      <form class="inline" method="post" action="${ctx}/entries/${e.id}/delete" data-confirm="Delete this entry?">
+        <input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
+        <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+      </form>
+    </div>
+  </div>
+  <div class="fields">
+    <span class="field-label">Username</span>
+    <span class="field-value">
+      <span class="field-text ${empty e.username ? 'empty' : ''}"><c:out value="${empty e.username ? '-' : e.username}" /></span>
+      <c:if test="${not empty e.username}"><button class="btn btn-ghost btn-sm" type="button" data-copy="<c:out value='${e.username}' />">Copy</button></c:if>
+    </span>
+    <span class="field-label">Password</span>
+    <span class="field-value">
+      <c:choose>
+        <c:when test="${empty e.password}"><span class="field-text empty">-</span></c:when>
+        <c:otherwise>
+          <%-- The real password sits in data-secret; the JavaScript shows or hides it --%>
+          <span class="field-text" data-secret="<c:out value='${e.password}' />">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span>
+          <button class="btn btn-ghost btn-sm" type="button" data-reveal>Show</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy="<c:out value='${e.password}' />">Copy</button>
+        </c:otherwise>
+      </c:choose>
+    </span>
+    <c:if test="${not empty e.notes}"><div class="notes"><c:out value="${e.notes}" /></div></c:if>
+  </div>
+</article>

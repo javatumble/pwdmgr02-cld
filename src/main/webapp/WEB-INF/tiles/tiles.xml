@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE tiles-definitions PUBLIC
+    "-//Apache Software Foundation//DTD Tiles Configuration 3.0//EN"
+    "http://tiles.apache.org/dtds/tiles-config_3_0.dtd">
+
+<tiles-definitions>
+
+  <!-- Base layout: sidebar + main area. Pages fill in "title" and "body". -->
+  <definition name="main.layout" template="/WEB-INF/views/layout/main.jsp">
+    <put-attribute name="title" value="Vault" />
+    <put-attribute name="sidebar" value="/WEB-INF/views/layout/sidebar.jsp" />
+    <put-attribute name="body" value="" />
+  </definition>
+
+  <!-- Base layout for the centered login/setup card -->
+  <definition name="auth.layout" template="/WEB-INF/views/layout/auth.jsp">
+    <put-attribute name="title" value="Vault" />
+    <put-attribute name="body" value="" />
+  </definition>
+
+  <!-- Each name below is what a controller returns, e.g.  return "entries/list"; -->
+  <definition name="login" extends="auth.layout">
+    <put-attribute name="title" value="Sign in" />
+    <put-attribute name="body" value="/WEB-INF/views/auth/login.jsp" />
+  </definition>
+  <definition name="setup" extends="auth.layout">
+    <put-attribute name="title" value="Create your account" />
+    <put-attribute name="body" value="/WEB-INF/views/auth/setup.jsp" />
+  </definition>
+
+  <definition name="entries/list" extends="main.layout">
+    <put-attribute name="title" value="Entries" />
+    <put-attribute name="body" value="/WEB-INF/views/entries/list.jsp" />
+  </definition>
+  <definition name="entries/view" extends="main.layout">
+    <put-attribute name="title" value="Entry" />
+    <put-attribute name="body" value="/WEB-INF/views/entries/view.jsp" />
+  </definition>
+  <definition name="entries/form" extends="main.layout">
+    <put-attribute name="title" value="Entry" />
+    <put-attribute name="body" value="/WEB-INF/views/entries/form.jsp" />
+  </definition>
+
+  <definition name="categories/list" extends="main.layout">
+    <put-attribute name="title" value="Categories" />
+    <put-attribute name="body" value="/WEB-INF/views/categories/list.jsp" />
+  </definition>
+  <definition name="transfer/index" extends="main.layout">
+    <put-attribute name="title" value="Import / Export" />
+    <put-attribute name="body" value="/WEB-INF/views/transfer/index.jsp" />
+  </definition>
+  <definition name="account/index" extends="main.layout">
+    <put-attribute name="title" value="Account" />
+    <put-attribute name="body" value="/WEB-INF/views/account/index.jsp" />
+  </definition>
+  <definition name="error/error" extends="main.layout">
+    <put-attribute name="title" value="Error" />
+    <put-attribute name="body" value="/WEB-INF/views/error/error.jsp" />
+  </definition>
+
+</tiles-definitions>
